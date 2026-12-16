@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lumen — AI Writing Assistant</title>
+  <meta name="description" content="Lumen turns rough notes into clear emails, summaries, and study material without sounding robotic.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="logo" href="#top">
+        <span class="logo-mark" aria-hidden="true">L</span>
+        <span>Lum<b>en</b></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#demo">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">☾</button>
+        <button class="icon-btn mobile-only" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <div class="container mobile-nav-inner">
+      <a href="#demo">Demo</a>
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <header class="hero section" id="top">
+      <div class="container">
+        <span class="sticker">CLEAR WRITING, STILL YOUR VOICE</span>
+        <h1>Rough notes in.<br><span class="highlight">Clear writing</span> out.</h1>
+        <p class="hero-sub">
+          Lumen turns messy thoughts, quick voice notes, and rushed drafts into polished emails, summaries, and study sheets &mdash; without sounding like a robot.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#demo">Try the demo &rarr;</a>
+          <a class="btn btn-secondary" href="#pricing">See pricing</a>
+        </div>
+
+        <!-- Live Typing Comparison -->
+        <div class="hero-demo" aria-label="Live before and after writing example">
+          <div class="nb-card demo-pane">
+            <div class="pane-head">
+              <span class="tag">YOUR NOTES</span>
+              <span class="mono-note" id="heroNoteTag">Team Slack</span>
+            </div>
+            <div class="type-area is-typing" id="heroRaw"></div>
+          </div>
+
+          <div class="nb-card demo-pane demo-pane-output">
+            <div class="pane-head">
+              <span class="tag tag-mint">LUMEN</span>
+              <button class="btn btn-xs btn-ghost" id="heroNextBtn" type="button">Next example ↻</button>
+            </div>
+            <div class="type-area" id="heroClean"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Interactive Chat Demo -->
+    <section class="section section-tinted" id="demo">
+      <div class="container">
+        <div class="section-head">
+          <span class="sticker sticker-mint">INTERACTIVE DEMO</span>
+          <h2>Try Lumen</h2>
+          <p class="section-sub">Pick a prompt and watch Lumen respond word by word.</p>
+        </div>
+
+        <div class="nb-card chat-box">
+          <div class="prompt-row" id="promptButtons" role="group" aria-label="Sample prompts"></div>
+          <div class="chat-log" id="chatLog" aria-live="polite">
+            <p class="mono-note chat-hint">Choose a prompt above to start a simulated reply.</p>
+          </div>
+          <div class="chat-footer" id="chatFooter" hidden>
+            <button class="btn btn-xs btn-secondary" id="copyChatBtn" type="button">Copy response</button>
+            <span class="mono-note" id="copyStatus"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="sticker sticker-coral">TOOLS</span>
+          <h2>Built for everyday writing</h2>
+          <p class="section-sub">Four tools, one focused workspace.</p>
+        </div>
+
+        <div class="grid grid-4">
+          <article class="nb-card feature-card bg-yellow">
+            <span class="feature-icon" aria-hidden="true">📝</span>
+            <h3>Summarize</h3>
+            <p>Long threads and lecture scribbles boiled down to what actually matters.</p>
+          </article>
+
+          <article class="nb-card feature-card bg-coral">
+            <span class="feature-icon" aria-hidden="true">✍️</span>
+            <h3>Rewrite</h3>
+            <p>Fix tone, tighten phrasing, and keep your personality intact.</p>
+          </article>
+
+          <article class="nb-card feature-card bg-mint">
+            <span class="feature-icon" aria-hidden="true">🌐</span>
+            <h3>Translate</h3>
+            <p>Natural translations across 40+ languages that preserve meaning and warmth.</p>
+          </article>
+
+          <article class="nb-card feature-card bg-lilac">
+            <span class="feature-icon" aria-hidden="true">💡</span>
+            <h3>Brainstorm</h3>
+            <p>Get unstuck fast with fresh angles, quick outlines, and thoughtful openings.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-tinted" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <span class="sticker">WORKFLOW</span>
+          <h2>How it works</h2>
+          <p class="section-sub">Three simple steps, zero learning curve.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="nb-card step-card">
+            <span class="step-badge">1</span>
+            <h3>Paste</h3>
+            <p>Drop in messy notes, voice-to-text rambles, or half-written drafts.</p>
+          </div>
+          <div class="nb-card step-card">
+            <span class="step-badge">2</span>
+            <h3>Choose a tone</h3>
+            <p>Pick friendly, direct, formal, or study-ready to match who you are writing to.</p>
+          </div>
+          <div class="nb-card step-card">
+            <span class="step-badge">3</span>
+            <h3>Get the result</h3>
+            <p>Review a clean version that still sounds like you, copy it, and hit send.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <span class="sticker sticker-coral">PRICING</span>
+          <h2>Simple pricing</h2>
+          <p class="section-sub">Start free, upgrade whenever your inbox gets busy.</p>
+        </div>
+
+        <div class="billing-row">
+          <span>Monthly</span>
+          <button class="nb-switch" id="billingSwitch" type="button" role="switch" aria-checked="false" aria-label="Toggle yearly billing"></button>
+          <span>Yearly <span class="tag tag-mint">–20%</span></span>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="nb-card plan-card">
+            <h3>Free</h3>
+            <div class="price">$<span data-monthly="0" data-yearly="0">0</span><small>/mo</small></div>
+            <ul>
+              <li>20 rewrites a day</li>
+              <li>Basic tones</li>
+              <li>Community support</li>
+            </ul>
+            <a class="btn btn-secondary btn-full" href="#join">Start free</a>
+          </article>
+
+          <article class="nb-card plan-card plan-popular">
+            <span class="popular-tag">POPULAR</span>
+            <h3>Pro</h3>
+            <div class="price">$<span data-monthly="12" data-yearly="10">12</span><small>/mo</small></div>
+            <ul>
+              <li>Unlimited writing</li>
+              <li>All tones and 40+ languages</li>
+              <li>Priority speed</li>
+            </ul>
+            <a class="btn btn-primary btn-full" href="#join">Go Pro</a>
+          </article>
+
+          <article class="nb-card plan-card">
+            <h3>Team</h3>
+            <div class="price">$<span data-monthly="29" data-yearly="24">29</span><small>/user/mo</small></div>
+            <ul>
+              <li>Shared style guides</li>
+              <li>Admin controls</li>
+              <li>Dedicated support</li>
+            </ul>
+            <a class="btn btn-secondary btn-full" href="#join">Contact us</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section section-tinted" id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <span class="sticker">STORIES</span>
+          <h2>Loved by writers</h2>
+        </div>
+
+        <div class="nb-card quote-card">
+          <blockquote id="quoteText"></blockquote>
+          <p class="quote-author" id="quoteAuthor"></p>
+          <div class="quote-nav">
+            <button class="btn btn-xs btn-ghost" id="prevQuoteBtn" type="button" aria-label="Previous quote">&larr;</button>
+            <div class="quote-dots" id="quoteDots" role="tablist" aria-label="Select testimonial"></div>
+            <button class="btn btn-xs btn-ghost" id="nextQuoteBtn" type="button" aria-label="Next quote">&rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="sticker">QUESTIONS</span>
+          <h2>Quick answers</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="nb-card faq-item">
+            <summary>Is Lumen free to try?</summary>
+            <p>Yes. The Free plan needs no card and gives you 20 daily rewrites right away.</p>
+          </details>
+          <details class="nb-card faq-item">
+            <summary>Which languages are supported?</summary>
+            <p>Over 40 languages for translation and natural-sounding rewriting.</p>
+          </details>
+          <details class="nb-card faq-item">
+            <summary>Is my text private?</summary>
+            <p>Your notes are never used to train models, and you can delete drafts anytime.</p>
+          </details>
+          <details class="nb-card faq-item">
+            <summary>Can I cancel anytime?</summary>
+            <p>Yes. Cancel in one click and keep access until the end of your billing period.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer & Email Signup -->
+  <footer class="site-footer" id="join">
+    <div class="container">
+      <div class="nb-card signup-card">
+        <h2>Get early access</h2>
+        <p class="section-sub">Join the list for launch news and early desktop access.</p>
+        <form class="signup-form" id="signupForm" novalidate>
+          <input id="emailInput" type="email" placeholder="you@example.com" aria-label="Email address" required>
+          <button class="btn btn-primary" type="submit">Notify me</button>
+        </form>
+        <p class="signup-status" id="signupStatus" role="status" aria-live="polite"></p>
+      </div>
+      <p class="copyright">© 2026 Lumen. A fictional AI writing product for demonstration.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
